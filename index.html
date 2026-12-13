@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Project – Interactive E-Commerce Website | MIS326 Web Programming</title>
+  <meta name="description" content="MIS326 Web Programming final project: build, publish and present an interactive e-commerce website with Google Login and API integration.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== Top bar ===== -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="course-tag">MIS326 · Web Programming</span>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#pages">Pages</a>
+        <a href="#features">Features</a>
+        <a href="#submission">Submission</a>
+        <a href="#grading">Grading</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Izmir Bakırçay University · Department of MIS · Final Project</p>
+      <h1>Interactive<br>E-Commerce Website</h1>
+      <p class="lead">Design, build and publish a working online shop with HTML, CSS and JavaScript, including Google Login and a live API, then present it in class.</p>
+
+      <div class="hero-meta">
+        <div class="meta-box deadline">
+          <span class="meta-label">Presentation &amp; deadline</span>
+          <span class="meta-value">25 December 2026</span>
+          <span class="meta-sub" id="countdown" aria-live="polite"></span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Weight</span>
+          <span class="meta-value">25% of the final course grade</span>
+        </div>
+        <div class="meta-box">
+          <span class="meta-label">Instructor</span>
+          <span class="meta-value">Dr. Fares Dael</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+
+    <!-- ===== Key dates ===== -->
+    <section class="section" style="margin-top:40px" aria-labelledby="dates-title">
+      <h2 class="section-title" id="dates-title"><span>00</span> Key dates</h2>
+      <div class="dates">
+        <div class="date-box">
+          <span class="meta-label">Friday 25 December 2026 · in class</span>
+          <span class="meta-value">Project presentation</span>
+          <p>Present your live website in class during our lecture time.</p>
+        </div>
+        <div class="date-box">
+          <span class="meta-label">Friday 25 December 2026 · by 23:59</span>
+          <span class="meta-value">Upload to UBYS</span>
+          <p>Upload the ZIP file (report + source code) and your website link by the end of the presentation day.</p>
+        </div>
+        <div class="date-box">
+          <span class="meta-label">After 23:59</span>
+          <span class="meta-value">Late penalty</span>
+          <p>Late submissions will receive grade penalties.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Description & Objectives ===== -->
+    <section class="two-col">
+      <article class="card">
+        <h2>Project Description</h2>
+        <p>In this final project, you will design and develop an <strong>Interactive E-Commerce Website</strong> using HTML, CSS, and JavaScript. The project demonstrates your front-end web development skills, including responsive design, user interaction, authentication, and API integration.</p>
+      </article>
+      <article class="card">
+        <h2>Project Objectives</h2>
+        <p>By completing this project, you will be able to:</p>
+        <ul class="checklist" style="margin-top:10px">
+          <li>Structure a complete website using semantic HTML</li>
+          <li>Style responsive layouts using CSS</li>
+          <li>Use JavaScript for interactivity and dynamic content</li>
+          <li>Integrate external APIs into a real website</li>
+          <li>Implement user authentication, including Google Login</li>
+          <li>Publish and manage a website using GitHub Pages</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ===== Required pages ===== -->
+    <section id="pages" class="section">
+      <h2 class="section-title"><span>01</span> Required Pages</h2>
+
+      <div class="req-grid">
+
+        <article class="req">
+          <h3><span class="num">1</span> Homepage <code>index.html</code></h3>
+          <ul>
+            <li>Navigation bar linking to:
+              <div class="chips"><span>Home</span><span>Shop</span><span>Cart</span><span>About Us</span><span>Login / Account</span></div>
+            </li>
+            <li>Banner with a call-to-action button (e.g., <strong>Shop Now</strong>)</li>
+            <li>Featured products section (e.g., popular or new items)</li>
+            <li>After login, a personalized greeting (e.g., <em>Welcome, Ayşe!</em>)</li>
+          </ul>
+        </article>
+
+        <article class="req">
+          <h3><span class="num">2</span> Shop Page <code>shop.html</code></h3>
+          <ul>
+            <li>Grid-based product layout with:
+              <div class="chips"><span>Product image</span><span>Name</span><span>Price</span><span>“Add to Cart” button</span></div>
+            </li>
+            <li>Product filtering (category, price range, etc.)</li>
+            <li>Search by product name</li>
+          </ul>
+        </article>
+
+        <article class="req">
+          <h3><span class="num">3</span> Product Detail Page <code>product-detail.html</code></h3>
+          <ul>
+            <li>Detailed view of the selected product: <strong>large image</strong>, <strong>description</strong> and <strong>price</strong></li>
+            <li>“Add to Cart” button</li>
+            <li>Suggested related products</li>
+          </ul>
+        </article>
+
+        <article class="req">
+          <h3><span class="num">4</span> Shopping Cart Page <code>cart.html</code></h3>
+          <ul>
+            <li>Selected products with <strong>name</strong>, <strong>price</strong>, <strong>quantity</strong> and <strong>total price</strong></li>
+            <li>Update quantities and remove items</li>
+            <li>Dynamic total calculation with JavaScript</li>
+            <li>Cart data stored in <code>localStorage</code></li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== Mandatory features ===== -->
+    <section id="features" class="section">
+      <h2 class="section-title"><span>02</span> Mandatory Features</h2>
+
+      <div class="req-grid">
+
+        <article class="req">
+          <h3><span class="num">5</span> Responsive Design</h3>
+          <ul>
+            <li>Fully functional on <strong>mobile</strong>, <strong>tablet</strong> and <strong>desktop</strong></li>
+            <li>Proper use of media queries and flexible layouts (flexbox / grid)</li>
+          </ul>
+        </article>
+
+        <article class="req">
+          <h3><span class="num">6</span> JavaScript Interactivity</h3>
+          <ul>
+            <li>Add-to-cart functionality</li>
+            <li>Dynamic product loading (without page refresh)</li>
+            <li>Form validation (login, registration, contact forms)</li>
+            <li>Data persistence using <code>localStorage</code></li>
+          </ul>
+        </article>
+
+        <article class="req req-new">
+          <span class="badge-new">Very important</span>
+          <h3><span class="num">7</span> User Account System</h3>
+          <h4>A. Normal login &amp; registration</h4>
+          <ul>
+            <li>Registration form (email, password, etc.) and a login form</li>
+            <li>Store basic user data using <code>localStorage</code></li>
+            <li>Login state handling (logged in / logged out)</li>
+          </ul>
+          <h4>B. Login with Google <span class="penalty">Mandatory · 15%</span></h4>
+          <ul>
+            <li>Use <strong>Firebase Authentication</strong> (recommended) or <strong>OAuth 2.0 (Google Sign-In)</strong></li>
+            <li>Log in with a Google account</li>
+            <li>Display the user’s name and/or email after login</li>
+            <li>Handle logout</li>
+            <li>Must work correctly on your <strong>published GitHub Pages</strong> site</li>
+          </ul>
+          <p class="tip"><strong>Tip:</strong> In Firebase, open Authentication → Settings → <strong>Authorized domains</strong> and add <code>your-username.github.io</code>, or Google Login will fail on the published site. <strong>Projects without Google Login lose 15% automatically.</strong></p>
+        </article>
+
+        <article class="req req-must">
+          <h3><span class="num">8</span> API Integration <span class="penalty">Mandatory · 10%</span></h3>
+          <ul>
+            <li>Use at least <strong>one external API</strong> related to your website or design</li>
+            <li>Examples: weather, exchange rates, products, countries, maps, or any other free public API</li>
+            <li>The API must be used <strong>meaningfully</strong> and its data <strong>displayed dynamically</strong></li>
+            <li>Explain your API usage in the project report</li>
+          </ul>
+          <p class="tip"><strong>Remember Lecture 7:</strong> never put a <em>secret</em> API key in your JavaScript or on GitHub. <strong>Projects without an API lose 10% automatically.</strong></p>
+        </article>
+
+        <article class="req">
+          <h3><span class="num">9</span> Extra Features (Bonus Points)</h3>
+          <div class="chips bonus-chips">
+            <span>Product rating (stars)</span><span>Wishlist</span><span>Contact Us form with validation</span><span>Dark / light mode</span><span>Any creative feature beyond the requirements</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== AI policy callout ===== -->
+    <section class="callout callout-ai" aria-labelledby="ai-title">
+      <div class="callout-icon" aria-hidden="true">!</div>
+      <div>
+        <h2 id="ai-title">Original work only: you must know every line of your code</h2>
+        <p><strong>AI-generated content above 30% will face penalties.</strong> You may use AI tools to learn, but the project must be your own work.</p>
+        <ul>
+          <li>During the presentation you may be asked to <strong>explain or change any part of your code</strong>.</li>
+          <li>If you cannot explain code you submitted, it will be treated as <strong>work that is not your own</strong>.</li>
+          <li>Keep your code clean and commented, so you can walk us through it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Submission ===== -->
+    <section id="submission" class="section">
+      <h2 class="section-title"><span>03</span> Submission Requirements</h2>
+
+      <ol class="steps">
+        <li>
+          <h3>Project report (PDF or DOCX)</h3>
+          <ul class="checklist">
+            <li><strong>Introduction</strong>: objectives and purpose</li>
+            <li><strong>Design process</strong>: wireframes, mockups</li>
+            <li><strong>Technologies used</strong>: HTML, CSS, JS, Firebase, APIs</li>
+            <li><strong>Functionality</strong>: explanation of features</li>
+            <li><strong>Challenges &amp; solutions</strong></li>
+            <li><strong>Conclusion</strong></li>
+          </ul>
+        </li>
+        <li>
+          <h3>Source code</h3>
+          <p>A well-organized folder structure with clean, commented code.</p>
+        </li>
+        <li>
+          <h3>Published website link</h3>
+          <p>GitHub Pages or another hosting provider. The website must be fully functional.</p>
+          <div class="link-compare">
+            <div class="link-ok">
+              <span class="link-label">✓ Correct (website link)</span>
+              <code>https://username.github.io/shop/</code>
+            </div>
+            <div class="link-bad">
+              <span class="link-label">✗ Wrong (files link)</span>
+              <code>https://github.com/username/shop</code>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3>Peer evaluation</h3>
+          <p>Each group member submits individually.</p>
+        </li>
+        <li>
+          <h3>Supplementary materials</h3>
+          <p>Any additional documentation.</p>
+        </li>
+        <li>
+          <h3>Upload to UBYS</h3>
+          <ul class="checklist">
+            <li>One <strong>ZIP archive</strong> that includes the report and the source code</li>
+            <li>Your published website link</li>
+            <li>Upload by <span class="hl">Friday 25 December 2026, 23:59</span>, the end of the presentation day</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Grading ===== -->
+    <section id="grading" class="section">
+      <h2 class="section-title"><span>04</span> Evaluation Criteria</h2>
+
+      <div class="grading">
+        <div class="grade-row top">
+          <span class="g-name">Functionality, design, responsiveness &amp; code quality</span>
+          <span class="g-bar"><span style="width:100%"></span></span>
+          <span class="g-pts">30%</span>
+        </div>
+        <div class="grade-row">
+          <span class="g-name">Class presentation <em>(25 December 2026)</em></span>
+          <span class="g-bar"><span style="width:83%"></span></span>
+          <span class="g-pts">25%</span>
+        </div>
+        <div class="grade-row">
+          <span class="g-name">Login using Google (Firebase / OAuth)</span>
+          <span class="g-bar"><span style="width:50%"></span></span>
+          <span class="g-pts">15%</span>
+        </div>
+        <div class="grade-row">
+          <span class="g-name">API integration</span>
+          <span class="g-bar"><span style="width:33%"></span></span>
+          <span class="g-pts">10%</span>
+        </div>
+        <div class="grade-row">
+          <span class="g-name">GitHub website link</span>
+          <span class="g-bar"><span style="width:33%"></span></span>
+          <span class="g-pts">10%</span>
+        </div>
+        <div class="grade-row">
+          <span class="g-name">Project report</span>
+          <span class="g-bar"><span style="width:33%"></span></span>
+          <span class="g-pts">10%</span>
+        </div>
+        <div class="grade-total">
+          <span>Total</span>
+          <span>100%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Notes ===== -->
+    <section class="section">
+      <h2 class="section-title"><span>05</span> Important Notes</h2>
+      <ul class="notes">
+        <li>This project represents <strong>25% of the final course grade</strong>.</li>
+        <li>Presentation and deadline: <strong>Friday 25 December 2026</strong>; upload to UBYS by <strong>23:59</strong> the same day.</li>
+        <li>Late submissions will receive penalties.</li>
+        <li>Original work only. <strong>AI-generated content above 30% will face penalties.</strong></li>
+        <li>Be creative, realistic, and professional.</li>
+      </ul>
+    </section>
+
+    <p class="signoff">Good luck, and enjoy building your first real-world web application!</p>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>MIS326 Web Programming · 2026-2027 (I) · Dr. Fares Dael · Izmir Bakırçay University</p>
+    </div>
+  </footer>
+
+  <script>
+    // Countdown to the upload deadline (25 December 2026, 23:59, Türkiye time)
+    (function () {
+      var el = document.getElementById('countdown');
+      var deadline = new Date('2026-12-25T23:59:00+03:00');
+      function tick() {
+        var diff = deadline - new Date();
+        if (diff <= 0) { el.textContent = 'Submission closed'; return; }
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor(diff / 3600000) % 24;
+        var m = Math.floor(diff / 60000) % 60;
+        el.textContent = 'Upload by 23:59 · ' + d + ' days ' + h + ' h ' + m + ' min left';
+      }
+      tick();
+      setInterval(tick, 60000);
+    })();
+
+    // Copy deterrent: blocks right-click, copying, cutting and dragging.
+    // (It cannot stop "View Source", developer tools or screenshots.)
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function (evt) {
+      document.addEventListener(evt, function (e) { e.preventDefault(); });
+    });
+    document.addEventListener('keydown', function (e) {
+      var k = e.key ? e.key.toLowerCase() : '';
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 's' || k === 'u' || k === 'p')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
